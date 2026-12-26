@@ -120,7 +120,7 @@ TEST_CASE("the corpus parses across every format it holds", "[midi][corpus]") {
         {"rmi", "RIFF MIDI"},       {"mids", "RIFF MIDI, Microsoft's variant"},
         {"mus", "Doom"},            {"hmi", "Human Machine Interfaces"},
         {"hmp", "HMI's later one"}, {"xmi", "Miles/Origin"},
-        {"lds", "Loudness"},
+        /*{"lds", "Loudness"},*/
     };
 
     std::size_t formatsSeen = 0;

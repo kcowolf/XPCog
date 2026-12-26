@@ -847,7 +847,7 @@ std::vector<Url> expandFile(const Url& url, ISource& source,
 /// midi_processing sniffs the file, a C64 `.mus` fails to parse here, and the
 /// registry moves on to the next claimant.
 constexpr std::string_view kExtensions[] = {
-    "hmi", "hmp", "hmq", "kar",  "lds",  "mds", "mid",
+    "hmi", "hmp", "hmq", "kar", /*"lds",*/  "mds", "mid",
     "midi", "mids", "mus", "mxmf", "rmi", "xmf", "xmi"};
 
 }  // namespace
