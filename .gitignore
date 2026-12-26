@@ -28,3 +28,7 @@ packaging/arch/pkg/
 packaging/arch/*.pkg.tar*
 packaging/arch/*.tar.gz
 packaging/arch/vcpkg
+
+.vcpkg-cache/**/*
+.vs/**/*
+build-2.0.0/**/*

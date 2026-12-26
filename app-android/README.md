@@ -28,6 +28,56 @@ from the preset's name. A missing `libxpcog.so` fails the Gradle build and names
 the CMake command to run. JDK 17 or later works; Android Studio's bundled one
 is enough.
 
+## ARM64 release from Windows
+
+Use PowerShell at the repository root with CMake, Ninja, JDK 21 and vcpkg
+(`VCPKG_ROOT` set). Install the Windows Android SDK with platform 37.2,
+build-tools 36.0.0 and NDK 30.0.16248370.
+
+The Android presets select Linux hosts. To build on Windows, add this local
+override to `CMakeUserPresets.json` at the repository root. It inherits the
+release settings and selects just the player's native library for the build.
+
+```json
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "android-arm64-windows-release",
+      "inherits": "android-arm64-release",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "android-arm64-windows-release",
+      "configurePreset": "android-arm64-windows-release",
+      "targets": ["xpcog-android"]
+    }
+  ]
+}
+```
+
+Set the SDK location to match your installation. Pass the same preset name
+to Gradle so it packages the libraries from the Windows build tree.
+
+```powershell
+$env:ANDROID_HOME = "C:/android/Sdk"
+$env:ANDROID_NDK_HOME = "$env:ANDROID_HOME/ndk/30.0.16248370"
+cmake --preset android-arm64-windows-release
+cmake --build --preset android-arm64-windows-release
+cd app-android
+.\gradlew.bat assembleRelease "-Pxpcog.preset=android-arm64-windows-release"
+```
+
+For a signed APK, configure the release key as described under
+[A signed APK](#a-signed-apk). To build the unsigned APK used by CI, set
+`$env:XPCOG_SIGNING_UNSIGNED = "true"` before running Gradle.
+
 ## The bridge
 
 `jni/Bridge.cpp` owns the `Session`, which is the same object the GTK and WinUI

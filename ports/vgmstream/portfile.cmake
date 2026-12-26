@@ -42,7 +42,9 @@ vcpkg_from_github(
         # file is an error, not a race, so a shared build simply cannot configure
         # on MSVC without this.
         fix-msvc-import-lib-clash.patch
-
+        # The version generator runs on the host. Android uses Clang even
+        # when the host needs version-make.bat.
+        use-host-version-script.patch
 )
 
 vcpkg_cmake_configure(
